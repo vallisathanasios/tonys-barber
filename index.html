@@ -40,4 +40,1961 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Toast Container -->
-  <div id="
+  <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-dark-900/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchMode('client')">
+        <img
+          src="logo.png"
+          alt="TONY'S BARBER"
+          onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='logo.jpg';}else{this.style.display='none';document.getElementById('logo-fallback').classList.remove('hidden');}"
+          class="w-12 h-12 rounded-full object-cover border border-gold-500/60 shadow-lg shadow-gold-500/10 bg-black"
+        />
+        <div id="logo-fallback" class="hidden w-12 h-12 rounded-full bg-black border-2 border-gold-500 flex flex-col items-center justify-center leading-none">
+          <span class="text-[7px] tracking-widest text-gray-300">EST. 2024</span>
+          <span class="font-brand font-bold text-xs text-white tracking-wider">TB</span>
+        </div>
+        <div>
+          <h1 class="font-brand text-lg sm:text-xl font-bold tracking-widest text-white">TONY'S BARBER</h1>
+          <p class="text-[11px] text-gold-400 tracking-widest uppercase">Haircuts • Κερατσίνι</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="btn-client-view" onclick="switchMode('client')" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-dark-700 hover:bg-dark-600 text-gray-200 border border-white/10 transition cursor-pointer">
+          <i class="fa-solid fa-calendar-plus mr-1.5 text-gold-400"></i>Όψη Πελάτη
+        </button>
+
+        <button type="button" id="btn-admin-entry" onclick="openAdminAuth()" class="relative px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-dark-700 hover:bg-dark-600 text-gray-200 border border-white/15 transition cursor-pointer">
+          <i class="fa-solid fa-lock mr-1.5 text-gold-400"></i>Admin
+          <span id="admin-notif-badge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center animate-pulse">0</span>
+        </button>
+
+        <button type="button" id="btn-admin-logout" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 transition cursor-pointer">
+          <i class="fa-solid fa-right-from-bracket mr-1"></i>Έξοδος
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CLIENT VIEW ==================== -->
+  <main id="client-view" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-10">
+    <!-- Hero & Shop Info -->
+    <div class="glass-card rounded-2xl p-6 mb-8 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <img
+            src="logo.png"
+            alt="TONY'S BARBER"
+            onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='logo.jpg';}else{this.style.display='none';}"
+            class="hidden sm:block w-24 h-24 rounded-full object-cover border-2 border-gold-500/50 shadow-xl bg-black shrink-0"
+          />
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/15 text-gold-400 border border-gold-500/30 mb-3">
+              <i class="fa-solid fa-scissors mr-1.5"></i>ONLINE ΚΡΑΤΗΣΗ ΡΑΝΤΕΒΟΥ
+            </span>
+            <h2 class="font-brand text-2xl sm:text-3xl font-bold text-white mb-2">ΚΛΕΙΣΕ ΤΟ ΡΑΝΤΕΒΟΥ ΣΟΥ</h2>
+            <p class="text-sm text-gray-400">Επέλεξε υπηρεσία, ημέρα και διαθέσιμη ώρα. Άμεση επιβεβαίωση.</p>
+          </div>
+        </div>
+        <div class="bg-dark-900/70 rounded-xl p-4 border border-white/10 text-sm space-y-2 min-w-[260px]">
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
+            <div>
+              <p class="text-gray-200 font-medium">Ερμού 28, Κερατσίνι 187 56</p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Ερμού+28,+Κερατσίνι+187+56" target="_blank" class="text-xs text-gold-400 hover:underline">
+                Άνοιγμα στους Χάρτες Google <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5"></i>
+              </a>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fa-solid fa-phone text-gold-400"></i>
+            <a href="tel:2104002010" class="text-gray-200 hover:text-gold-400 font-medium">21 0400 2010</a>
+          </div>
+          <button type="button" onclick="openHoursModal()" class="text-xs text-gray-400 hover:text-gold-400 flex items-center gap-1.5 pt-1">
+            <i class="fa-regular fa-clock text-gold-400"></i> Δες το ωράριο λειτουργίας
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking Form -->
+    <div id="client-booking-container" class="space-y-6">
+      <!-- Step 1: Service -->
+      <section class="glass-card rounded-2xl p-5 sm:p-6">
+        <h3 class="text-base font-semibold text-white mb-4 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full gold-gradient text-black font-bold text-xs flex items-center justify-center">1</span>
+          Επιλογή Υπηρεσίας
+        </h3>
+        <div id="client-services-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- Step 2: Date & Time -->
+      <section class="glass-card rounded-2xl p-5 sm:p-6">
+        <h3 class="text-base font-semibold text-white mb-4 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full gold-gradient text-black font-bold text-xs flex items-center justify-center">2</span>
+          Επιλογή Ημερομηνίας & Ώρας
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1.5">Ημερομηνία</label>
+            <input type="date" id="client-date" onchange="renderClientSlots()" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:border-gold-500 focus:outline-none" />
+            <p id="client-day-hours-info" class="text-xs text-gray-400 mt-2"></p>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs text-gray-400 mb-1.5">Διαθέσιμες Ώρες</label>
+            <div id="client-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Client Details (GREEK UPPERCASE ONLY) -->
+      <section class="glass-card rounded-2xl p-5 sm:p-6">
+        <h3 class="text-base font-semibold text-white mb-1 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full gold-gradient text-black font-bold text-xs flex items-center justify-center">3</span>
+          Στοιχεία Πελάτη
+        </h3>
+        <p class="text-xs text-gold-400/90 mb-4 ml-8">
+          <i class="fa-solid fa-circle-info mr-1"></i>Συμπληρώστε τα στοιχεία σας ΜΟΝΟ με ΕΛΛΗΝΙΚΑ ΚΕΦΑΛΑΙΑ.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1.5">ΟΝΟΜΑΤΕΠΩΝΥΜΟ *</label>
+            <input type="text" id="client-name" placeholder="Π.Χ. ΓΙΩΡΓΟΣ ΠΑΠΑΔΟΠΟΥΛΟΣ"
+              oninput="enforceGreekUppercase(this, false)"
+              class="greek-upper w-full bg-dark-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-white placeholder-gray-600 focus:border-gold-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1.5">ΚΙΝΗΤΟ ΤΗΛΕΦΩΝΟ *</label>
+            <input type="tel" id="client-phone" placeholder="69XXXXXXXX" maxlength="10"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+              class="w-full bg-dark-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-white placeholder-gray-600 focus:border-gold-500 focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-gray-400 mb-1.5">ΣΗΜΕΙΩΣΗ (ΠΡΟΑΙΡΕΤΙΚΟ - ΜΟΝΟ ΕΛΛΗΝΙΚΑ ΚΕΦΑΛΑΙΑ)</label>
+            <input type="text" id="client-notes" placeholder="Π.Χ. ΣΒΗΣΙΜΟ ΧΑΜΗΛΟ"
+              oninput="enforceGreekUppercase(this, true)"
+              class="greek-upper w-full bg-dark-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-white placeholder-gray-600 focus:border-gold-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/10">
+          <div id="client-summary" class="text-sm text-gray-300">
+            Επιλέξτε υπηρεσία, ημερομηνία και ώρα.
+          </div>
+          <button type="button" onclick="submitClientBooking()" class="w-full sm:w-auto px-8 py-3 rounded-xl gold-gradient text-black font-bold text-sm tracking-wide hover:opacity-95 transition shadow-lg shadow-gold-500/20">
+            <i class="fa-solid fa-check mr-2"></i>ΕΠΙΒΕΒΑΙΩΣΗ ΡΑΝΤΕΒΟΥ
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Booking Success Card -->
+    <div id="client-success-card" class="hidden glass-card rounded-2xl p-8 text-center max-w-lg mx-auto">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-brand text-2xl font-bold text-white mb-2">ΤΟ ΡΑΝΤΕΒΟΥ ΚΑΤΑΧΩΡΗΘΗΚΕ!</h3>
+      <p id="client-success-details" class="text-gray-300 text-sm mb-6 leading-relaxed"></p>
+      <button type="button" onclick="resetClientBooking()" class="px-6 py-2.5 rounded-xl bg-dark-700 hover:bg-dark-600 text-white text-sm font-medium border border-white/10">
+        Νέο Ραντεβού
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== ADMIN VIEW ==================== -->
+  <main id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+    <!-- Admin Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex flex-wrap gap-1.5 bg-dark-800 p-1.5 rounded-xl border border-white/10">
+        <button type="button" onclick="switchAdminTab('calendar')" data-tab="calendar" class="admin-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+          <i class="fa-solid fa-calendar-days mr-1.5"></i>Ημερολόγιο
+        </button>
+        <button type="button" onclick="switchAdminTab('weekly')" data-tab="weekly" class="admin-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+          <i class="fa-solid fa-arrows-rotate mr-1.5"></i>Εβδομαδιαίοι
+        </button>
+        <button type="button" onclick="switchAdminTab('clients')" data-tab="clients" class="admin-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+          <i class="fa-solid fa-users mr-1.5"></i>Πελατολόγιο
+        </button>
+        <button type="button" onclick="switchAdminTab('finances')" data-tab="finances" class="admin-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+          <i class="fa-solid fa-euro-sign mr-1.5"></i>Οικονομικά
+        </button>
+        <button type="button" onclick="switchAdminTab('dashboard')" data-tab="dashboard" class="admin-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+          <i class="fa-solid fa-chart-line mr-1.5"></i>Επισκόπηση
+        </button>
+        <button type="button" onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+          <i class="fa-solid fa-gear mr-1.5"></i>Ρυθμίσεις
+        </button>
+      </div>
+
+      <button type="button" onclick="openAdminBookModal()" class="px-4 py-2 rounded-xl gold-gradient text-black font-bold text-xs sm:text-sm hover:opacity-95 transition shadow-lg shadow-gold-500/15">
+        <i class="fa-solid fa-plus mr-1.5"></i>Νέο Ραντεβού
+      </button>
+    </div>
+
+    <!-- TAB: CALENDAR -->
+    <section id="tab-calendar" class="admin-section hidden space-y-5">
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="shiftCalendarDate(-1)" class="px-3 py-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-sm"><i class="fa-solid fa-chevron-left"></i></button>
+          <input type="date" id="admin-cal-date" onchange="renderAdminCalendar()" class="bg-dark-900 border border-white/15 rounded-lg px-3 py-1.5 text-sm text-white" />
+          <button type="button" onclick="shiftCalendarDate(1)" class="px-3 py-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-sm"><i class="fa-solid fa-chevron-right"></i></button>
+          <button type="button" onclick="setCalendarToday()" class="px-3 py-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs text-gold-400 font-medium">Σήμερα</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="cal-mode-day" onclick="setCalendarMode('day')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500 text-black">Ημέρα</button>
+          <button type="button" id="cal-mode-week" onclick="setCalendarMode('week')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-dark-700 text-gray-300">Εβδομάδα</button>
+        </div>
+      </div>
+
+      <div id="admin-calendar-content"></div>
+    </section>
+
+    <!-- TAB: DASHBOARD -->
+    <section id="tab-dashboard" class="admin-section hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-xs text-gray-400 uppercase tracking-wider">Σημερινά Ραντεβού</p>
+          <p id="kpi-today-appts" class="text-3xl font-bold text-white mt-1">0</p>
+          <p class="text-xs text-gold-400 mt-1">Ενεργά + Εβδομαδιαία</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-xs text-gray-400 uppercase tracking-wider">Έσοδα Μήνα</p>
+          <p id="kpi-month-income" class="text-3xl font-bold text-emerald-400 mt-1">0€</p>
+          <p class="text-xs text-gray-400 mt-1">Ολοκληρωμένα & Καταχωρήσεις</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-xs text-gray-400 uppercase tracking-wider">Έξοδα Μήνα</p>
+          <p id="kpi-month-expense" class="text-3xl font-bold text-rose-400 mt-1">0€</p>
+          <p class="text-xs text-gray-400 mt-1">Λειτουργικά έξοδα</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-xs text-gray-400 uppercase tracking-wider">Καθαρό Κέρδος</p>
+          <p id="kpi-month-profit" class="text-3xl font-bold text-gold-400 mt-1">0€</p>
+          <p class="text-xs text-gray-400 mt-1">Έσοδα - Έξοδα (Μήνας)</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-white">Σημερινό Πρόγραμμα</h3>
+            <span id="dashboard-today-label" class="text-xs text-gold-400"></span>
+          </div>
+          <div id="dashboard-today-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <h3 class="font-semibold text-white">Πρόσφατες Ειδοποιήσεις</h3>
+          <div id="dashboard-notifications" class="space-y-2 max-h-72 overflow-y-auto"></div>
+          <div class="pt-3 border-t border-white/10 flex flex-wrap gap-2">
+            <button type="button" onclick="loadDemoData()" class="flex-1 px-3 py-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs text-gray-200 border border-white/10">
+              <i class="fa-solid fa-database mr-1 text-gold-400"></i>Φόρτωση Demo
+            </button>
+            <button type="button" onclick="clearNotifications()" class="px-3 py-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs text-gray-400 border border-white/10">
+              Εκκαθάριση
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: WEEKLY CLIENTS -->
+    <section id="tab-weekly" class="admin-section hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-white">Εβδομαδιαίοι Σταθεροί Πελάτες</h3>
+          <p class="text-xs text-gray-400">Δεσμεύουν αυτόματα τη συγκεκριμένη ημέρα & ώρα κάθε εβδομάδα.</p>
+        </div>
+        <button type="button" onclick="openWeeklyModal()" class="px-4 py-2 rounded-xl gold-gradient text-black font-bold text-xs sm:text-sm">
+          <i class="fa-solid fa-plus mr-1.5"></i>Νέος Εβδομαδιαίος
+        </button>
+      </div>
+      <div id="weekly-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB: CLIENTS -->
+    <section id="tab-clients" class="admin-section hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-md">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-500 text-sm"></i>
+          <input type="text" id="client-search" oninput="renderClientsList()" placeholder="Αναζήτηση με όνομα ή κινητό..."
+            class="w-full bg-dark-800 border border-white/15 rounded-xl pl-10 pr-4 py-2 text-sm text-white focus:border-gold-500 focus:outline-none" />
+        </div>
+        <button type="button" onclick="openClientModal()" class="px-4 py-2 rounded-xl gold-gradient text-black font-bold text-xs sm:text-sm">
+          <i class="fa-solid fa-user-plus mr-1.5"></i>Καταχώρηση Πελάτη
+        </button>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-dark-900/80 text-xs uppercase text-gray-400 border-b border-white/10">
+              <tr>
+                <th class="px-4 py-3">Ονοματεπώνυμο</th>
+                <th class="px-4 py-3">Κινητό</th>
+                <th class="px-4 py-3">Επισκέψεις</th>
+                <th class="px-4 py-3 text-right">Ενέργειες</th>
+              </tr>
+            </thead>
+            <tbody id="clients-table-body" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: FINANCES -->
+    <section id="tab-finances" class="admin-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5">
+          <h3 class="font-semibold text-white mb-4">Έσοδα vs Έξοδα (Τελευταίοι 6 Μήνες)</h3>
+          <div class="h-64">
+            <canvas id="finance-chart"></canvas>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <h3 class="font-semibold text-white mb-4">Νέα Κίνηση</h3>
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="fin-type-income" onclick="setFinType('income')" class="py-2 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">Έσοδο (+)</button>
+              <button type="button" id="fin-type-expense" onclick="setFinType('expense')" class="py-2 rounded-lg text-xs font-bold bg-dark-700 text-gray-400 border border-white/10">Έξοδο (-)</button>
+            </div>
+            <input type="text" id="fin-desc" placeholder="Περιγραφή (π.χ. Ενοίκιο, Προϊόντα)" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+            <input type="number" id="fin-amount" step="0.5" placeholder="Ποσό (€)" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+            <input type="date" id="fin-date" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+            <button type="button" onclick="addTransaction()" class="w-full py-2.5 rounded-xl gold-gradient text-black font-bold text-sm">Καταχώρηση</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="p-4 border-b border-white/10 flex items-center justify-between">
+          <h3 class="font-semibold text-white text-sm">Ιστορικό Κινήσεων</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-dark-900/80 text-xs uppercase text-gray-400 border-b border-white/10">
+              <tr>
+                <th class="px-4 py-3">Ημερομηνία</th>
+                <th class="px-4 py-3">Περιγραφή</th>
+                <th class="px-4 py-3">Τύπος</th>
+                <th class="px-4 py-3 text-right">Ποσό</th>
+                <th class="px-4 py-3 text-right">Διαγραφή</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-tbody" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SETTINGS -->
+    <section id="tab-settings" class="admin-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Services & Pricing -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-white">Υπηρεσίες & Τιμοκατάλογος</h3>
+            <button type="button" onclick="addNewServiceRow()" class="px-3 py-1.5 rounded-lg bg-gold-500/20 text-gold-400 text-xs font-semibold border border-gold-500/30">
+              <i class="fa-solid fa-plus mr-1"></i>Υπηρεσία
+            </button>
+          </div>
+          <div id="settings-services-list" class="space-y-2.5"></div>
+          <button type="button" onclick="saveServicesSettings()" class="w-full py-2.5 rounded-xl gold-gradient text-black font-bold text-sm">Αποθήκευση Τιμών</button>
+        </div>
+
+        <!-- Sunday & Working Hours -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <h3 class="font-semibold text-white">Κυριακές & Ωράριο Λειτουργίας</h3>
+          <div class="p-3.5 rounded-xl bg-dark-900/80 border border-white/10 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-white">Ανοιχτά όλες τις Κυριακές</p>
+              <p class="text-xs text-gray-400">Ενεργοποίηση μόνιμου ωραρίου Κυριακής</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="setting-sunday-open" onchange="toggleAllSundays()" class="sr-only peer" />
+              <div class="w-11 h-6 bg-dark-600 rounded-full peer peer-checked:bg-gold-500 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+            </label>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-dark-900/80 border border-white/10 space-y-2.5">
+            <p class="text-sm font-medium text-white">Έκτακτο Άνοιγμα Συγκεκριμένης Κυριακής</p>
+            <div class="flex gap-2">
+              <input type="date" id="extra-sunday-date" class="flex-1 bg-dark-800 border border-white/15 rounded-lg px-3 py-1.5 text-sm text-white" />
+              <button type="button" onclick="addExtraSunday()" class="px-3.5 py-1.5 rounded-lg bg-gold-500 text-black font-bold text-xs">Άνοιγμα</button>
+            </div>
+            <div id="extra-sundays-list" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <p class="text-xs text-gray-400 uppercase font-semibold">Ωράριο ανά Ημέρα (μορφή: 09:30-14:30, 17:00-21:00)</p>
+            <div id="settings-hours-list" class="space-y-2"></div>
+            <button type="button" onclick="saveHoursSettings()" class="w-full py-2.5 rounded-xl bg-dark-700 hover:bg-dark-600 text-white font-semibold text-sm border border-white/10">Αποθήκευση Ωραρίου</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security & Backup -->
+      <div class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <label class="text-xs text-gray-400">Κωδικός Διαχειριστή:</label>
+          <input type="text" id="setting-pin" maxlength="8" class="w-28 bg-dark-900 border border-white/15 rounded-lg px-3 py-1.5 text-sm text-white text-center" />
+          <button type="button" onclick="savePin()" class="px-3.5 py-1.5 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs text-gold-400 font-medium">Αλλαγή Κωδικού</button>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="exportBackup()" class="px-3.5 py-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs text-gray-200 border border-white/10">
+            <i class="fa-solid fa-download mr-1 text-gold-400"></i>Backup JSON
+          </button>
+          <button type="button" onclick="resetAllData()" class="px-3.5 py-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-xs text-red-400 border border-red-500/30">
+            <i class="fa-solid fa-trash mr-1"></i>Επαναφορά Όλων
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Admin PIN Modal -->
+  <div id="modal-pin" style="display:none;" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-6 w-full max-w-xs text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mx-auto">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <div>
+        <h3 class="font-brand text-lg font-bold text-white">ΕΙΣΟΔΟΣ ADMIN</h3>
+        <p class="text-xs text-gray-400 mt-1">Συμπληρώστε τον κωδικό</p>
+      </div>
+      <div class="relative">
+        <input type="password" id="pin-input" placeholder="Συμπληρώστε τον κωδικό" onkeydown="if(event.key==='Enter') verifyAdminPin()"
+          class="w-full bg-dark-900 border border-white/15 rounded-xl pl-4 pr-11 py-2.5 text-center text-base tracking-widest text-white placeholder-gray-500 focus:border-gold-500 focus:outline-none" />
+        <button type="button" onclick="togglePinVisibility()" title="Εμφάνιση / Απόκρυψη κωδικού"
+          class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gold-400 transition p-1">
+          <i id="pin-eye-icon" class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('modal-pin')" class="flex-1 py-2.5 rounded-xl bg-dark-700 hover:bg-dark-600 text-gray-300 text-sm">Ακύρωση</button>
+        <button type="button" onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl gold-gradient text-black font-bold text-sm">Είσοδος</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shop Hours Modal -->
+  <div id="modal-hours" style="display:none;" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-6 w-full max-w-md space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-brand text-lg font-bold text-white">ΩΡΑΡΙΟ ΛΕΙΤΟΥΡΓΙΑΣ</h3>
+        <button type="button" onclick="closeModal('modal-hours')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="modal-hours-body" class="space-y-2 text-sm"></div>
+      <button type="button" onclick="closeModal('modal-hours')" class="w-full py-2 rounded-xl bg-dark-700 text-white text-sm">Κλείσιμο</button>
+    </div>
+  </div>
+
+  <!-- Admin Book / Edit Appointment Modal -->
+  <div id="modal-admin-appt" style="display:none;" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-6 w-full max-w-lg space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-appt-title" class="font-semibold text-lg text-white">Νέο Ραντεβού</h3>
+        <button type="button" onclick="closeModal('modal-admin-appt')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input type="hidden" id="admin-appt-id" />
+
+      <div id="admin-appt-client-mode-wrap" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btn-mode-existing" onclick="setAdminClientMode('existing')" class="py-2 rounded-xl text-xs font-bold bg-gold-500 text-black">
+            <i class="fa-solid fa-address-book mr-1"></i>Υφιστάμενος Πελάτης
+          </button>
+          <button type="button" id="btn-mode-new" onclick="setAdminClientMode('new')" class="py-2 rounded-xl text-xs font-bold bg-dark-700 text-gray-300">
+            <i class="fa-solid fa-user-plus mr-1"></i>Νέα Καταχώρηση
+          </button>
+        </div>
+
+        <div id="admin-existing-client-box">
+          <label class="block text-xs text-gray-400 mb-1">Επιλογή Πελάτη</label>
+          <select id="admin-appt-existing-select" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white"></select>
+        </div>
+
+        <div id="admin-new-client-box" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Ονοματεπώνυμο *</label>
+            <input type="text" id="admin-appt-new-name" placeholder="π.χ. ΝΙΚΟΣ ΚΩΝΣΤΑΝΤΙΝΟΥ"
+              class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Κινητό *</label>
+            <input type="tel" id="admin-appt-new-phone" placeholder="69XXXXXXXX" maxlength="10"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+              class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-appt-edit-client-info" class="hidden p-3 rounded-xl bg-dark-900/80 border border-white/10 text-sm"></div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Ημερομηνία</label>
+          <input type="date" id="admin-appt-date" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Ώρα Έναρξης</label>
+          <select id="admin-appt-time" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white"></select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Διάρκεια</label>
+          <select id="admin-appt-duration" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white">
+            <option value="60">60 λεπτά (1 ώρα)</option>
+            <option value="45">45 λεπτά</option>
+            <option value="30">30 λεπτά</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Υπηρεσία</label>
+          <select id="admin-appt-service" onchange="syncAdminApptPrice()" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white"></select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Τιμή (€)</label>
+          <input type="number" id="admin-appt-price" step="0.5" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Σημείωση</label>
+          <input type="text" id="admin-appt-notes" placeholder="Προαιρετικό" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white" />
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button type="button" onclick="closeModal('modal-admin-appt')" class="flex-1 py-2.5 rounded-xl bg-dark-700 text-gray-300 text-sm">Ακύρωση</button>
+        <button type="button" onclick="saveAdminAppointment()" class="flex-1 py-2.5 rounded-xl gold-gradient text-black font-bold text-sm">Αποθήκευση</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weekly Client Modal -->
+  <div id="modal-weekly" style="display:none;" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-6 w-full max-w-md space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-weekly-title" class="font-semibold text-lg text-white">Εβδομαδιαίος Πελάτης</h3>
+        <button type="button" onclick="closeModal('modal-weekly')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input type="hidden" id="weekly-id" />
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Πελάτης</label>
+          <select id="weekly-client-select" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Ημέρα</label>
+            <select id="weekly-day" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white">
+              <option value="1">Δευτέρα</option>
+              <option value="2">Τρίτη</option>
+              <option value="3">Τετάρτη</option>
+              <option value="4">Πέμπτη</option>
+              <option value="5">Παρασκευή</option>
+              <option value="6">Σάββατο</option>
+              <option value="0">Κυριακή</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Ώρα</label>
+            <select id="weekly-time" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Διάρκεια</label>
+            <select id="weekly-duration" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white">
+              <option value="60">60 λεπτά</option>
+              <option value="45">45 λεπτά</option>
+              <option value="30">30 λεπτά</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Υπηρεσία</label>
+            <select id="weekly-service" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white"></select>
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button type="button" onclick="closeModal('modal-weekly')" class="flex-1 py-2.5 rounded-xl bg-dark-700 text-gray-300 text-sm">Ακύρωση</button>
+        <button type="button" onclick="saveWeeklyClient()" class="flex-1 py-2.5 rounded-xl gold-gradient text-black font-bold text-sm">Αποθήκευση</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Client Modal -->
+  <div id="modal-client" style="display:none;" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-6 w-full max-w-md space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-client-title" class="font-semibold text-lg text-white">Καταχώρηση Πελάτη</h3>
+        <button type="button" onclick="closeModal('modal-client')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input type="hidden" id="edit-client-id" />
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Ονοματεπώνυμο *</label>
+          <input type="text" id="edit-client-name" placeholder="Ονοματεπώνυμο" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Κινητό Τηλέφωνο *</label>
+          <input type="tel" id="edit-client-phone" placeholder="69XXXXXXXX" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        </div>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button type="button" onclick="closeModal('modal-client')" class="flex-1 py-2.5 rounded-xl bg-dark-700 text-gray-300 text-sm">Ακύρωση</button>
+        <button type="button" onclick="saveClientRecord()" class="flex-1 py-2.5 rounded-xl gold-gradient text-black font-bold text-sm">Αποθήκευση</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'tonys_barber_app_v3';
+    const DAY_NAMES = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'];
+
+    const DEFAULT_DATA = {
+      pin: '2024',
+      services: [
+        { id: 's1', name: 'Κούρεμα', price: 10 },
+        { id: 's2', name: 'Κούρεμα & Μούσι', price: 13 }
+      ],
+      hours: {
+        0: { open: false, shifts: [{ start: '10:00', end: '16:00' }] },
+        1: { open: true,  shifts: [{ start: '09:30', end: '14:30' }, { start: '17:00', end: '21:00' }] },
+        2: { open: true,  shifts: [{ start: '09:00', end: '21:00' }] },
+        3: { open: true,  shifts: [{ start: '09:30', end: '14:30' }, { start: '17:00', end: '21:00' }] },
+        4: { open: true,  shifts: [{ start: '09:30', end: '21:00' }] },
+        5: { open: true,  shifts: [{ start: '09:30', end: '21:00' }] },
+        6: { open: true,  shifts: [{ start: '09:00', end: '17:00' }] }
+      },
+      extraOpenSundays: [],
+      clients: [],
+      appointments: [],
+      weeklyClients: [],
+      transactions: [],
+      notifications: [],
+      unreadNotifs: 0
+    };
+
+    function cloneDefaults() {
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefaults();
+        const parsed = JSON.parse(raw);
+        return { ...cloneDefaults(), ...parsed };
+      } catch {
+        return cloneDefaults();
+      }
+    }
+
+    let appData = loadData();
+    let isAdminLoggedIn = false;
+    let selectedClientServiceId = appData.services[0]?.id || null;
+    let selectedClientSlot = null;
+    let calendarMode = 'day';
+    let currentFinType = 'income';
+    let adminClientMode = 'existing';
+    let financeChartInstance = null;
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      updateNotifBadge();
+    }
+
+    // ==================== HELPERS ====================
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function formatDateGR(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function toMin(t) {
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function fromMin(m) {
+      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    }
+
+    function isOverlapping(s1, e1, s2, e2) {
+      return s1 < e2 && s2 < e1;
+    }
+
+    function uid() {
+      return 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    function enforceGreekUppercase(inputEl, allowNumbers = false) {
+      const pos = inputEl.selectionStart;
+      const cleaned = inputEl.value
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase()
+        .replace(allowNumbers ? /[^Α-Ω0-9\s.,-]/g : /[^Α-Ω\s]/g, '');
+      inputEl.value = cleaned;
+      try { inputEl.setSelectionRange(pos, pos); } catch {}
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        info: 'bg-dark-800/95 border-gold-500/50 text-gold-300'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm shadow-xl transition-all duration-300 ${colors[type] || colors.info}`;
+      el.innerHTML = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3500);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.style.display = 'none';
+    }
+
+    function getDayShifts(dateStr) {
+      const d = new Date(dateStr + 'T12:00:00');
+      const dow = d.getDay();
+      if (dow === 0 && appData.extraOpenSundays.includes(dateStr)) {
+        const sunShifts = appData.hours[0]?.shifts?.length ? appData.hours[0].shifts : [{ start: '10:00', end: '16:00' }];
+        return sunShifts;
+      }
+      const cfg = appData.hours[dow];
+      if (!cfg || !cfg.open) return [];
+      return cfg.shifts || [];
+    }
+
+    function getOccupiedIntervals(dateStr, excludeApptId = null) {
+      const list = [];
+      const dow = new Date(dateStr + 'T12:00:00').getDay();
+
+      appData.appointments
+        .filter(a => a.date === dateStr && a.status !== 'cancelled' && a.id !== excludeApptId)
+        .forEach(a => {
+          const s = toMin(a.time);
+          list.push({ start: s, end: s + (Number(a.duration) || 60), source: 'appt', ref: a });
+        });
+
+      appData.weeklyClients
+        .filter(w => Number(w.dayOfWeek) === dow)
+        .forEach(w => {
+          const alreadyMaterialized = appData.appointments.some(a => a.date === dateStr && a.weeklyId === w.id);
+          if (!alreadyMaterialized) {
+            const s = toMin(w.time);
+            list.push({ start: s, end: s + (Number(w.duration) || 60), source: 'weekly', ref: w });
+          }
+        });
+
+      return list;
+    }
+
+    function getAvailableClientSlots(dateStr) {
+      const shifts = getDayShifts(dateStr);
+      if (!shifts.length) return [];
+      const occupied = getOccupiedIntervals(dateStr);
+      const duration = 60;
+      const now = new Date();
+      const isToday = dateStr === todayISO();
+      const currentMin = now.getHours() * 60 + now.getMinutes();
+
+      const available = [];
+      shifts.forEach(sh => {
+        const shStart = toMin(sh.start);
+        const shEnd = toMin(sh.end);
+        const candidates = new Set();
+
+        for (let t = shStart; t + duration <= shEnd; t += 30) {
+          candidates.add(t);
+        }
+        occupied.forEach(o => {
+          if (o.end >= shStart && o.end + duration <= shEnd) {
+            candidates.add(o.end);
+          }
+        });
+
+        Array.from(candidates).sort((a, b) => a - b).forEach(t => {
+          if (isToday && t <= currentMin + 15) return;
+          const overlaps = occupied.some(o => isOverlapping(t, t + duration, o.start, o.end));
+          if (!overlaps) available.push(fromMin(t));
+        });
+      });
+
+      return available;
+    }
+
+    function upsertClient(name, phone) {
+      const cleanPhone = phone.replace(/\D/g, '');
+      let existing = appData.clients.find(c => c.phone === cleanPhone);
+      if (!existing) {
+        existing = { id: uid(), name: name.trim(), phone: cleanPhone, createdAt: todayISO() };
+        appData.clients.push(existing);
+      } else if (name.trim()) {
+        existing.name = name.trim();
+      }
+      return existing;
+    }
+
+    // ==================== SMS & VIBER ====================
+    function buildReminderText(clientName, dateStr, timeStr) {
+      return `Γεια σου ${clientName}! Υπενθύμιση για το ραντεβού σου στο TONY'S BARBER στις ${formatDateGR(dateStr)} και ώρα ${timeStr} (Ερμού 28, Κερατσίνι). Τηλ: 2104002010.`;
+    }
+
+    function sendSMS(phone, clientName, dateStr, timeStr) {
+      const text = encodeURIComponent(buildReminderText(clientName, dateStr, timeStr));
+      window.location.href = `sms:${phone}?body=${text}`;
+    }
+
+    function sendViber(phone, clientName, dateStr, timeStr) {
+      const msg = buildReminderText(clientName, dateStr, timeStr);
+      if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+      showToast('Το μήνυμα αντιγράφηκε. Άνοιγμα Viber...', 'info');
+      window.location.href = `viber://forward?text=${encodeURIComponent(msg)}`;
+    }
+
+    // ==================== NAVIGATION & AUTH ====================
+    function switchMode(mode) {
+      const clientView = document.getElementById('client-view');
+      const adminView = document.getElementById('admin-view');
+      const btnClient = document.getElementById('btn-client-view');
+      const btnAdminEntry = document.getElementById('btn-admin-entry');
+      const btnLogout = document.getElementById('btn-admin-logout');
+
+      if (mode === 'admin' && isAdminLoggedIn) {
+        clientView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        btnClient.classList.remove('hidden');
+        btnAdminEntry.classList.add('hidden');
+        btnLogout.classList.remove('hidden');
+        appData.unreadNotifs = 0;
+        saveData();
+        switchAdminTab('calendar');
+      } else {
+        adminView.classList.add('hidden');
+        clientView.classList.remove('hidden');
+        btnClient.classList.add('hidden');
+        btnAdminEntry.classList.remove('hidden');
+        btnLogout.classList.add('hidden');
+        renderClientView();
+      }
+    }
+
+    function openAdminAuth() {
+      if (isAdminLoggedIn) { switchMode('admin'); return; }
+      const pinInput = document.getElementById('pin-input');
+      const eyeIcon = document.getElementById('pin-eye-icon');
+      pinInput.value = '';
+      pinInput.type = 'password';
+      eyeIcon.className = 'fa-solid fa-eye';
+      openModal('modal-pin');
+      setTimeout(() => pinInput.focus(), 100);
+    }
+
+    function togglePinVisibility() {
+      const pinInput = document.getElementById('pin-input');
+      const eyeIcon = document.getElementById('pin-eye-icon');
+      if (pinInput.type === 'password') {
+        pinInput.type = 'text';
+        eyeIcon.className = 'fa-solid fa-eye-slash';
+      } else {
+        pinInput.type = 'password';
+        eyeIcon.className = 'fa-solid fa-eye';
+      }
+      pinInput.focus();
+    }
+
+    function verifyAdminPin() {
+      const val = document.getElementById('pin-input').value.trim();
+      if (val === appData.pin) {
+        isAdminLoggedIn = true;
+        closeModal('modal-pin');
+        switchMode('admin');
+        showToast('Καλώς ήρθες στο Admin Panel!', 'success');
+      } else {
+        showToast('Λάθος κωδικός!', 'error');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      switchMode('client');
+      showToast('Αποσυνδεθήκατε από το Admin Panel.', 'info');
+    }
+
+    function updateNotifBadge() {
+      const badge = document.getElementById('admin-notif-badge');
+      if (!badge) return;
+      if (appData.unreadNotifs > 0) {
+        badge.textContent = appData.unreadNotifs;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // ==================== CLIENT VIEW ====================
+    function renderClientView() {
+      const dateInput = document.getElementById('client-date');
+      dateInput.min = todayISO();
+      if (!dateInput.value || dateInput.value < todayISO()) dateInput.value = todayISO();
+
+      const grid = document.getElementById('client-services-grid');
+      if (!appData.services.some(s => s.id === selectedClientServiceId)) {
+        selectedClientServiceId = appData.services[0]?.id || null;
+      }
+
+      grid.innerHTML = appData.services.map(s => {
+        const active = s.id === selectedClientServiceId;
+        return `
+          <button type="button" onclick="selectClientService('${s.id}')"
+            class="p-4 rounded-xl border text-left transition ${active ? 'bg-gold-500/15 border-gold-500 text-white shadow-md shadow-gold-500/10' : 'bg-dark-900/70 border-white/10 text-gray-300 hover:border-white/25'}">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm">${s.name}</span>
+              <span class="font-bold text-gold-400">${s.price}€</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      renderClientSlots();
+    }
+
+    function selectClientService(id) {
+      selectedClientServiceId = id;
+      renderClientView();
+      updateClientSummary();
+    }
+
+    function renderClientSlots() {
+      const dateStr = document.getElementById('client-date').value;
+      const slotsGrid = document.getElementById('client-slots-grid');
+      const infoEl = document.getElementById('client-day-hours-info');
+      selectedClientSlot = null;
+
+      if (!dateStr) return;
+      const dow = new Date(dateStr + 'T12:00:00').getDay();
+      const shifts = getDayShifts(dateStr);
+
+      if (!shifts.length) {
+        infoEl.innerHTML = `<span class="text-rose-400">${DAY_NAMES[dow]}: Κλειστά</span>`;
+        slotsGrid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-dark-900/60 border border-white/10 text-center text-sm text-gray-400">Το κατάστημα είναι κλειστό αυτή την ημέρα.</div>`;
+        updateClientSummary();
+        return;
+      }
+
+      infoEl.innerHTML = `${DAY_NAMES[dow]}: <span class="text-gold-400">${shifts.map(s => `${s.start}-${s.end}`).join(' & ')}</span>`;
+      const slots = getAvailableClientSlots(dateStr);
+
+      if (!slots.length) {
+        slotsGrid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-dark-900/60 border border-white/10 text-center text-sm text-gray-400">Δεν υπάρχουν διαθέσιμα ραντεβού για αυτή την ημέρα.</div>`;
+        updateClientSummary();
+        return;
+      }
+
+      slotsGrid.innerHTML = slots.map(t => `
+        <button type="button" onclick="selectClientSlot('${t}', this)"
+          class="client-slot-btn py-2.5 rounded-xl bg-dark-900 border border-white/15 text-sm font-medium text-gray-200 hover:border-gold-500 transition">
+          ${t}
+        </button>
+      `).join('');
+      updateClientSummary();
+    }
+
+    function selectClientSlot(timeStr, btn) {
+      selectedClientSlot = timeStr;
+      document.querySelectorAll('.client-slot-btn').forEach(b => {
+        b.classList.remove('gold-gradient', 'text-black', 'font-bold', 'border-gold-500');
+        b.classList.add('bg-dark-900', 'text-gray-200', 'border-white/15');
+      });
+      btn.classList.remove('bg-dark-900', 'text-gray-200', 'border-white/15');
+      btn.classList.add('gold-gradient', 'text-black', 'font-bold', 'border-gold-500');
+      updateClientSummary();
+    }
+
+    function updateClientSummary() {
+      const el = document.getElementById('client-summary');
+      const svc = appData.services.find(s => s.id === selectedClientServiceId);
+      const dateStr = document.getElementById('client-date').value;
+      if (!svc || !selectedClientSlot) {
+        el.innerHTML = 'Επιλέξτε υπηρεσία, ημερομηνία και ώρα.';
+        return;
+      }
+      el.innerHTML = `Επιλογή: <strong class="text-white">${svc.name} (${svc.price}€)</strong> • <span class="text-gold-400">${formatDateGR(dateStr)} στις ${selectedClientSlot}</span>`;
+    }
+
+    function submitClientBooking() {
+      const svc = appData.services.find(s => s.id === selectedClientServiceId);
+      const dateStr = document.getElementById('client-date').value;
+      const nameInput = document.getElementById('client-name');
+      const notesInput = document.getElementById('client-notes');
+      enforceGreekUppercase(nameInput, false);
+      enforceGreekUppercase(notesInput, true);
+
+      const name = nameInput.value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const notes = notesInput.value.trim();
+
+      if (!svc) return showToast('Επιλέξτε υπηρεσία.', 'error');
+      if (!selectedClientSlot) return showToast('Επιλέξτε διαθέσιμη ώρα.', 'error');
+      if (!name || name.length < 3) return showToast('Συμπληρώστε Ονοματεπώνυμο με ΕΛΛΗΝΙΚΑ ΚΕΦΑΛΑΙΑ.', 'error');
+      if (!/^69\d{8}$/.test(phone) && phone.length < 10) return showToast('Συμπληρώστε έγκυρο 10ψήφιο κινητό.', 'error');
+
+      const slots = getAvailableClientSlots(dateStr);
+      if (!slots.includes(selectedClientSlot)) {
+        renderClientSlots();
+        return showToast('Η ώρα μόλις δεσμεύτηκε. Επιλέξτε άλλη.', 'error');
+      }
+
+      const client = upsertClient(name, phone);
+      const appt = {
+        id: uid(),
+        clientId: client.id,
+        clientName: client.name,
+        clientPhone: client.phone,
+        date: dateStr,
+        time: selectedClientSlot,
+        duration: 60,
+        serviceId: svc.id,
+        serviceName: svc.name,
+        price: svc.price,
+        notes,
+        status: 'confirmed',
+        source: 'online'
+      };
+
+      appData.appointments.push(appt);
+      appData.notifications.unshift({
+        id: uid(),
+        text: `Νέο online ραντεβού: ${client.name} (${formatDateGR(dateStr)} στις ${selectedClientSlot})`,
+        createdAt: new Date().toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' })
+      });
+      appData.unreadNotifs++;
+      saveData();
+
+      document.getElementById('client-booking-container').classList.add('hidden');
+      document.getElementById('client-success-card').classList.remove('hidden');
+      document.getElementById('client-success-details').innerHTML = `
+        <strong>${client.name}</strong><br/>
+        Υπηρεσία: <span class="text-gold-400">${svc.name} (${svc.price}€)</span><br/>
+        Ημερομηνία: <strong>${formatDateGR(dateStr)}</strong> στις <strong>${selectedClientSlot}</strong><br/>
+        <span class="text-xs text-gray-400 mt-2 block">Ερμού 28, Κερατσίνι • 21 0400 2010</span>
+      `;
+    }
+
+    function resetClientBooking() {
+      document.getElementById('client-name').value = '';
+      document.getElementById('client-phone').value = '';
+      document.getElementById('client-notes').value = '';
+      document.getElementById('client-success-card').classList.add('hidden');
+      document.getElementById('client-booking-container').classList.remove('hidden');
+      renderClientView();
+    }
+
+    function openHoursModal() {
+      const body = document.getElementById('modal-hours-body');
+      const order = [1, 2, 3, 4, 5, 6, 0];
+      body.innerHTML = order.map(dow => {
+        const cfg = appData.hours[dow];
+        const text = cfg.open ? cfg.shifts.map(s => `${s.start} – ${s.end}`).join(', ') : 'Κλειστά';
+        return `<div class="flex justify-between py-1.5 border-b border-white/5">
+          <span class="text-gray-300 font-medium">${DAY_NAMES[dow]}</span>
+          <span class="${cfg.open ? 'text-gold-400' : 'text-rose-400'}">${text}</span>
+        </div>`;
+      }).join('');
+      openModal('modal-hours');
+    }
+
+    // ==================== ADMIN TABS ====================
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab').forEach(b => {
+        if (b.dataset.tab === tab) {
+          b.classList.add('gold-gradient', 'text-black', 'font-bold');
+          b.classList.remove('text-gray-300', 'hover:bg-dark-700');
+        } else {
+          b.classList.remove('gold-gradient', 'text-black', 'font-bold');
+          b.classList.add('text-gray-300', 'hover:bg-dark-700');
+        }
+      });
+
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'calendar') {
+        const inp = document.getElementById('admin-cal-date');
+        if (!inp.value) inp.value = todayISO();
+        renderAdminCalendar();
+      }
+      if (tab === 'weekly') renderWeeklyList();
+      if (tab === 'clients') renderClientsList();
+      if (tab === 'finances') renderFinances();
+      if (tab === 'settings') renderSettings();
+    }
+
+    // ==================== DASHBOARD ====================
+    function renderDashboard() {
+      const today = todayISO();
+      const monthPrefix = today.slice(0, 7);
+      const todayOcc = getOccupiedIntervals(today).sort((a, b) => a.start - b.start);
+
+      const monthIncome = appData.transactions
+        .filter(t => t.type === 'income' && t.date.startsWith(monthPrefix))
+        .reduce((s, t) => s + Number(t.amount), 0);
+      const monthExpense = appData.transactions
+        .filter(t => t.type === 'expense' && t.date.startsWith(monthPrefix))
+        .reduce((s, t) => s + Number(t.amount), 0);
+
+      document.getElementById('kpi-today-appts').textContent = todayOcc.length;
+      document.getElementById('kpi-month-income').textContent = `${monthIncome.toFixed(0)}€`;
+      document.getElementById('kpi-month-expense').textContent = `${monthExpense.toFixed(0)}€`;
+      document.getElementById('kpi-month-profit').textContent = `${(monthIncome - monthExpense).toFixed(0)}€`;
+      document.getElementById('dashboard-today-label').textContent = `${DAY_NAMES[new Date().getDay()]}, ${formatDateGR(today)}`;
+
+      const listEl = document.getElementById('dashboard-today-list');
+      if (!todayOcc.length) {
+        listEl.innerHTML = `<p class="text-sm text-gray-500 py-6 text-center">Δεν υπάρχουν ραντεβού για σήμερα.</p>`;
+      } else {
+        listEl.innerHTML = todayOcc.map(o => renderAppointmentCardHTML(o, today)).join('');
+      }
+
+      const notifsEl = document.getElementById('dashboard-notifications');
+      if (!appData.notifications.length) {
+        notifsEl.innerHTML = `<p class="text-xs text-gray-500">Καμία ειδοποίηση ακόμα.</p>`;
+      } else {
+        notifsEl.innerHTML = appData.notifications.slice(0, 10).map(n => `
+          <div class="p-2.5 rounded-xl bg-dark-900/70 border border-white/5 text-xs">
+            <p class="text-gray-200">${n.text}</p>
+            <span class="text-[10px] text-gray-500">${n.createdAt}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function clearNotifications() {
+      appData.notifications = [];
+      appData.unreadNotifs = 0;
+      saveData();
+      renderDashboard();
+    }
+
+    // ==================== CALENDAR ====================
+    function shiftCalendarDate(delta) {
+      const inp = document.getElementById('admin-cal-date');
+      const d = new Date((inp.value || todayISO()) + 'T12:00:00');
+      d.setDate(d.getDate() + (calendarMode === 'week' ? delta * 7 : delta));
+      inp.value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      renderAdminCalendar();
+    }
+
+    function setCalendarToday() {
+      document.getElementById('admin-cal-date').value = todayISO();
+      renderAdminCalendar();
+    }
+
+    function setCalendarMode(m) {
+      calendarMode = m;
+      document.getElementById('cal-mode-day').className = m === 'day' ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500 text-black' : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-dark-700 text-gray-300';
+      document.getElementById('cal-mode-week').className = m === 'week' ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500 text-black' : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-dark-700 text-gray-300';
+      renderAdminCalendar();
+    }
+
+    function renderAdminCalendar() {
+      const baseDate = document.getElementById('admin-cal-date').value || todayISO();
+      const container = document.getElementById('admin-calendar-content');
+
+      if (calendarMode === 'day') {
+        const occ = getOccupiedIntervals(baseDate).sort((a, b) => a.start - b.start);
+        const dow = new Date(baseDate + 'T12:00:00').getDay();
+        const shifts = getDayShifts(baseDate);
+
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <div>
+                <h3 class="font-semibold text-white">${DAY_NAMES[dow]}, ${formatDateGR(baseDate)}</h3>
+                <p class="text-xs text-gray-400">${shifts.length ? shifts.map(s => `${s.start}-${s.end}`).join(' & ') : 'Κλειστά'}</p>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-dark-700 text-gold-400">${occ.length} ραντεβού</span>
+            </div>
+            <div class="space-y-2.5">
+              ${occ.length ? occ.map(o => renderAppointmentCardHTML(o, baseDate)).join('') : '<p class="text-sm text-gray-500 py-8 text-center">Κανένα ραντεβού για αυτή την ημέρα.</p>'}
+            </div>
+          </div>
+        `;
+      } else {
+        const start = new Date(baseDate + 'T12:00:00');
+        const diffToMon = (start.getDay() + 6) % 7;
+        start.setDate(start.getDate() - diffToMon);
+
+        let cols = '';
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(start);
+          d.setDate(start.getDate() + i);
+          const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+          const occ = getOccupiedIntervals(iso).sort((a, b) => a.start - b.start);
+          const isToday = iso === todayISO();
+
+          cols += `
+            <div class="glass-card rounded-2xl p-3 flex flex-col gap-2 ${isToday ? 'border-gold-500/60' : ''}">
+              <div class="text-center pb-2 border-b border-white/10 cursor-pointer" onclick="document.getElementById('admin-cal-date').value='${iso}'; setCalendarMode('day')">
+                <p class="text-xs font-bold ${isToday ? 'text-gold-400' : 'text-white'}">${DAY_NAMES[d.getDay()]}</p>
+                <p class="text-[11px] text-gray-400">${formatDateGR(iso)}</p>
+              </div>
+              <div class="space-y-1.5 flex-1">
+                ${occ.length ? occ.map(o => {
+                  const name = o.source === 'weekly' ? (appData.clients.find(c => c.id === o.ref.clientId)?.name || 'Εβδομαδιαίος') : o.ref.clientName;
+                  const dur = o.end - o.start;
+                  const badge = o.source === 'weekly' ? 'border-purple-500/40 bg-purple-500/10' : (o.ref.status === 'completed' ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-gold-500/30 bg-dark-900/80');
+                  return `
+                    <div class="p-2 rounded-lg border text-xs ${badge}">
+                      <div class="flex justify-between font-semibold text-white">
+                        <span>${fromMin(o.start)}-${fromMin(o.end)}</span>
+                        <span class="text-[10px] text-gray-400">${dur}'</span>
+                      </div>
+                      <p class="truncate text-gray-200 mt-0.5">${name}</p>
+                    </div>
+                  `;
+                }).join('') : '<p class="text-[11px] text-gray-600 text-center py-4">—</p>'}
+              </div>
+            </div>
+          `;
+        }
+        container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">${cols}</div>`;
+      }
+    }
+
+    function renderAppointmentCardHTML(occ, dateStr) {
+      const startStr = fromMin(occ.start);
+      const endStr = fromMin(occ.end);
+      const dur = occ.end - occ.start;
+
+      if (occ.source === 'weekly') {
+        const w = occ.ref;
+        const client = appData.clients.find(c => c.id === w.clientId) || { name: 'Άγνωστος', phone: '' };
+        const svc = appData.services.find(s => s.id === w.serviceId) || { name: 'Κούρεμα', price: 10 };
+        return `
+          <div class="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="px-2.5 py-1.5 rounded-lg bg-purple-500/20 text-purple-300 text-center min-w-[82px]">
+                <div class="text-xs font-bold">${startStr} - ${endStr}</div>
+                <div class="text-[10px]">${dur} λεπτά</div>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-white text-sm">${client.name}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/25 text-purple-300 font-medium">Εβδομαδιαίος</span>
+                </div>
+                <p class="text-xs text-gray-400">${svc.name} (${svc.price}€) • ${client.phone}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="materializeAndCompleteWeekly('${w.id}','${dateStr}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-medium" title="Ολοκλήρωση & Είσπραξη">
+                <i class="fa-solid fa-check mr-1"></i>Ολοκλήρωση
+              </button>
+              <button type="button" onclick="sendSMS('${client.phone}','${client.name}','${dateStr}','${startStr}')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs" title="SMS">
+                <i class="fa-solid fa-comment-sms"></i>
+              </button>
+              <button type="button" onclick="sendViber('${client.phone}','${client.name}','${dateStr}','${startStr}')" class="px-2.5 py-1.5 rounded-lg bg-violet-500/20 hover:bg-violet-500/30 text-violet-300 text-xs" title="Viber">
+                <i class="fa-brands fa-viber"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const a = occ.ref;
+      const completed = a.status === 'completed';
+      return `
+        <div class="p-3.5 rounded-xl ${completed ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-dark-900/80 border-white/10'} border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="px-2.5 py-1.5 rounded-lg ${completed ? 'bg-emerald-500/20 text-emerald-300' : 'bg-gold-500/15 text-gold-400'} text-center min-w-[82px]">
+              <div class="text-xs font-bold">${startStr} - ${endStr}</div>
+              <div class="text-[10px]">${dur} λεπτά</div>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-semibold text-white text-sm">${a.clientName}</span>
+                ${completed ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300">Ολοκληρώθηκε</span>' : ''}
+                ${a.source === 'online' ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">Online</span>' : ''}
+              </div>
+              <p class="text-xs text-gray-400">${a.serviceName} (${a.price}€) • ${a.clientPhone}${a.notes ? ` • <em>${a.notes}</em>` : ''}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${!completed ? `
+              <button type="button" onclick="completeAppointment('${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-medium">
+                <i class="fa-solid fa-check mr-1"></i>Ολοκλήρωση
+              </button>
+            ` : ''}
+            <button type="button" onclick="openAdminEditApptModal('${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 text-gold-400 text-xs" title="Επεξεργασία Διάρκειας/Ώρας">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            <button type="button" onclick="sendSMS('${a.clientPhone}','${a.clientName}','${a.date}','${a.time}')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs" title="Αποστολή SMS">
+              <i class="fa-solid fa-comment-sms"></i>
+            </button>
+            <button type="button" onclick="sendViber('${a.clientPhone}','${a.clientName}','${a.date}','${a.time}')" class="px-2.5 py-1.5 rounded-lg bg-violet-500/20 hover:bg-violet-500/30 text-violet-300 text-xs" title="Αποστολή Viber">
+              <i class="fa-brands fa-viber"></i>
+            </button>
+            <button type="button" onclick="deleteAppointment('${a.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs" title="Ακύρωση">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function populateQuarterHourSelect(selectId, selectedVal = '10:00') {
+      const sel = document.getElementById(selectId);
+      let opts = '';
+      for (let m = 8 * 60; m <= 22 * 60; m += 15) {
+        const t = fromMin(m);
+        opts += `<option value="${t}" ${t === selectedVal ? 'selected' : ''}>${t}</option>`;
+      }
+      sel.innerHTML = opts;
+    }
+
+    function setAdminClientMode(mode) {
+      adminClientMode = mode;
+      document.getElementById('btn-mode-existing').className = mode === 'existing' ? 'py-2 rounded-xl text-xs font-bold bg-gold-500 text-black' : 'py-2 rounded-xl text-xs font-bold bg-dark-700 text-gray-300';
+      document.getElementById('btn-mode-new').className = mode === 'new' ? 'py-2 rounded-xl text-xs font-bold bg-gold-500 text-black' : 'py-2 rounded-xl text-xs font-bold bg-dark-700 text-gray-300';
+      document.getElementById('admin-existing-client-box').classList.toggle('hidden', mode !== 'existing');
+      document.getElementById('admin-new-client-box').classList.toggle('hidden', mode !== 'new');
+    }
+
+    function openAdminBookModal(preselectClientId = null) {
+      document.getElementById('modal-appt-title').textContent = 'Νέο Ραντεβού (Διαχειριστής)';
+      document.getElementById('admin-appt-id').value = '';
+      document.getElementById('admin-appt-client-mode-wrap').classList.remove('hidden');
+      document.getElementById('admin-appt-edit-client-info').classList.add('hidden');
+
+      const cSel = document.getElementById('admin-appt-existing-select');
+      if (appData.clients.length) {
+        cSel.innerHTML = appData.clients
+          .slice().sort((a, b) => a.name.localeCompare(b.name, 'el'))
+          .map(c => `<option value="${c.id}" ${c.id === preselectClientId ? 'selected' : ''}>${c.name} (${c.phone})</option>`).join('');
+        setAdminClientMode('existing');
+      } else {
+        cSel.innerHTML = `<option value="">Δεν υπάρχουν πελάτες ακόμα</option>`;
+        setAdminClientMode('new');
+      }
+
+      document.getElementById('admin-appt-new-name').value = '';
+      document.getElementById('admin-appt-new-phone').value = '';
+      document.getElementById('admin-appt-date').value = document.getElementById('admin-cal-date')?.value || todayISO();
+      populateQuarterHourSelect('admin-appt-time', '10:00');
+      document.getElementById('admin-appt-duration').value = '60';
+      document.getElementById('admin-appt-notes').value = '';
+
+      const sSel = document.getElementById('admin-appt-service');
+      sSel.innerHTML = appData.services.map(s => `<option value="${s.id}">${s.name} (${s.price}€)</option>`).join('');
+      syncAdminApptPrice();
+      openModal('modal-admin-appt');
+    }
+
+    function openAdminEditApptModal(id) {
+      const a = appData.appointments.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('modal-appt-title').textContent = 'Επεξεργασία Ραντεβού';
+      document.getElementById('admin-appt-id').value = a.id;
+      document.getElementById('admin-appt-client-mode-wrap').classList.add('hidden');
+      const info = document.getElementById('admin-appt-edit-client-info');
+      info.classList.remove('hidden');
+      info.innerHTML = `<span class="text-gray-400 text-xs">Πελάτης:</span> <strong class="text-white">${a.clientName}</strong> <span class="text-gold-400">(${a.clientPhone})</span>`;
+
+      document.getElementById('admin-appt-date').value = a.date;
+      populateQuarterHourSelect('admin-appt-time', a.time);
+      document.getElementById('admin-appt-duration').value = String(a.duration || 60);
+
+      const sSel = document.getElementById('admin-appt-service');
+      sSel.innerHTML = appData.services.map(s => `<option value="${s.id}" ${s.id === a.serviceId ? 'selected' : ''}>${s.name} (${s.price}€)</option>`).join('');
+      document.getElementById('admin-appt-price').value = a.price;
+      document.getElementById('admin-appt-notes').value = a.notes || '';
+      openModal('modal-admin-appt');
+    }
+
+    function syncAdminApptPrice() {
+      const svc = appData.services.find(s => s.id === document.getElementById('admin-appt-service').value);
+      if (svc) document.getElementById('admin-appt-price').value = svc.price;
+    }
+
+    function saveAdminAppointment() {
+      const editId = document.getElementById('admin-appt-id').value;
+      const dateStr = document.getElementById('admin-appt-date').value;
+      const timeStr = document.getElementById('admin-appt-time').value;
+      const duration = Number(document.getElementById('admin-appt-duration').value);
+      const svcId = document.getElementById('admin-appt-service').value;
+      const svc = appData.services.find(s => s.id === svcId) || { id: svcId, name: 'Υπηρεσία', price: 10 };
+      const price = Number(document.getElementById('admin-appt-price').value) || svc.price;
+      const notes = document.getElementById('admin-appt-notes').value.trim();
+
+      if (!dateStr || !timeStr) return showToast('Συμπληρώστε ημερομηνία & ώρα.', 'error');
+
+      const startM = toMin(timeStr);
+      const endM = startM + duration;
+      const occ = getOccupiedIntervals(dateStr, editId || null);
+      if (occ.some(o => isOverlapping(startM, endM, o.start, o.end))) {
+        return showToast('Υπάρχει επικάλυψη με άλλο ραντεβού αυτή την ώρα!', 'error');
+      }
+
+      if (editId) {
+        const a = appData.appointments.find(x => x.id === editId);
+        if (a) {
+          a.date = dateStr;
+          a.time = timeStr;
+          a.duration = duration;
+          a.serviceId = svc.id;
+          a.serviceName = svc.name;
+          a.price = price;
+          a.notes = notes;
+        }
+        showToast('Το ραντεβού ενημερώθηκε!', 'success');
+      } else {
+        let client;
+        if (adminClientMode === 'existing') {
+          const cid = document.getElementById('admin-appt-existing-select').value;
+          client = appData.clients.find(c => c.id === cid);
+          if (!client) return showToast('Επιλέξτε υφιστάμενο πελάτη ή κάντε νέα καταχώρηση.', 'error');
+        } else {
+          const name = document.getElementById('admin-appt-new-name').value.trim();
+          const phone = document.getElementById('admin-appt-new-phone').value.trim();
+          if (!name || phone.length < 10) return showToast('Συμπληρώστε όνομα και 10ψήφιο κινητό.', 'error');
+          client = upsertClient(name, phone);
+        }
+
+        appData.appointments.push({
+          id: uid(),
+          clientId: client.id,
+          clientName: client.name,
+          clientPhone: client.phone,
+          date: dateStr,
+          time: timeStr,
+          duration,
+          serviceId: svc.id,
+          serviceName: svc.name,
+          price,
+          notes,
+          status: 'confirmed',
+          source: 'admin'
+        });
+        showToast(`Κλείστηκε ραντεβού για ${client.name} (${duration}').`, 'success');
+      }
+
+      saveData();
+      closeModal('modal-admin-appt');
+      renderAdminCalendar();
+      renderDashboard();
+    }
+
+    function completeAppointment(id) {
+      const a = appData.appointments.find(x => x.id === id);
+      if (!a || a.status === 'completed') return;
+      a.status = 'completed';
+      appData.transactions.unshift({
+        id: uid(),
+        type: 'income',
+        desc: `${a.serviceName} - ${a.clientName}`,
+        amount: Number(a.price),
+        date: a.date
+      });
+      saveData();
+      showToast(`Ολοκληρώθηκε! Προστέθηκαν +${a.price}€ στα έσοδα.`, 'success');
+      renderAdminCalendar();
+      renderDashboard();
+    }
+
+    function materializeAndCompleteWeekly(weeklyId, dateStr) {
+      const w = appData.weeklyClients.find(x => x.id === weeklyId);
+      if (!w) return;
+      const client = appData.clients.find(c => c.id === w.clientId) || { name: 'Εβδομαδιαίος', phone: '' };
+      const svc = appData.services.find(s => s.id === w.serviceId) || { id: w.serviceId, name: 'Κούρεμα', price: 10 };
+      const appt = {
+        id: uid(),
+        weeklyId: w.id,
+        clientId: client.id,
+        clientName: client.name,
+        clientPhone: client.phone,
+        date: dateStr,
+        time: w.time,
+        duration: Number(w.duration) || 60,
+        serviceId: svc.id,
+        serviceName: svc.name,
+        price: svc.price,
+        status: 'completed',
+        source: 'weekly'
+      };
+      appData.appointments.push(appt);
+      appData.transactions.unshift({
+        id: uid(),
+        type: 'income',
+        desc: `${svc.name} - ${client.name} (Εβδ.)`,
+        amount: Number(svc.price),
+        date: dateStr
+      });
+      saveData();
+      showToast(`Ολοκληρώθηκε! +${svc.price}€ στα έσοδα.`, 'success');
+      renderAdminCalendar();
+      renderDashboard();
+    }
+
+    function deleteAppointment(id) {
+      if (!confirm('Διαγραφή / ακύρωση αυτού του ραντεβού;')) return;
+      appData.appointments = appData.appointments.filter(a => a.id !== id);
+      saveData();
+      showToast('Το ραντεβού διαγράφηκε.', 'info');
+      renderAdminCalendar();
+      renderDashboard();
+    }
+
+    // ==================== WEEKLY CLIENTS ====================
+    function renderWeeklyList() {
+      const el = document.getElementById('weekly-list');
+      if (!appData.weeklyClients.length) {
+        el.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-gray-500 text-sm">Δεν υπάρχουν καταχωρημένοι εβδομαδιαίοι πελάτες.</div>`;
+        return;
+      }
+      el.innerHTML = appData.weeklyClients.map(w => {
+        const client = appData.clients.find(c => c.id === w.clientId) || { name: 'Άγνωστος', phone: '' };
+        const svc = appData.services.find(s => s.id === w.serviceId) || { name: 'Κούρεμα', price: 10 };
+        const nextDate = getNextDateForDow(Number(w.dayOfWeek));
+        return `
+          <div class="glass-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-start justify-between">
+              <div>
+                <h4 class="font-semibold text-white">${client.name}</h4>
+                <p class="text-xs text-gray-400">${client.phone}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 text-xs font-semibold">
+                Κάθε ${DAY_NAMES[w.dayOfWeek]}
+              </span>
+            </div>
+            <div class="text-xs text-gray-300 flex items-center justify-between bg-dark-900/70 p-2.5 rounded-xl">
+              <span><i class="fa-regular fa-clock text-gold-400 mr-1.5"></i>${w.time} (${w.duration || 60}')</span>
+              <span class="text-gold-400 font-semibold">${svc.name} (${svc.price}€)</span>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex gap-1.5">
+                <button type="button" onclick="sendSMS('${client.phone}','${client.name}','${nextDate}','${w.time}')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 text-xs"><i class="fa-solid fa-comment-sms mr-1"></i>SMS</button>
+                <button type="button" onclick="sendViber('${client.phone}','${client.name}','${nextDate}','${w.time}')" class="px-2.5 py-1.5 rounded-lg bg-violet-500/15 text-violet-300 text-xs"><i class="fa-brands fa-viber mr-1"></i>Viber</button>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="openWeeklyModal('${w.id}')" class="px-2.5 py-1.5 rounded-lg bg-dark-700 text-gold-400 text-xs"><i class="fa-solid fa-pen"></i></button>
+                <button type="button" onclick="deleteWeeklyClient('${w.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getNextDateForDow(dow) {
+      const d = new Date();
+      const diff = (dow - d.getDay() + 7) % 7;
+      d.setDate(d.getDate() + diff);
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function openWeeklyModal(editId = null) {
+      if (!appData.clients.length) {
+        showToast('Καταχωρήστε πρώτα έναν πελάτη στο Πελατολόγιο.', 'error');
+        return;
+      }
+      document.getElementById('weekly-id').value = editId || '';
+      document.getElementById('modal-weekly-title').textContent = editId ? 'Επεξεργασία Εβδομαδιαίου' : 'Νέος Εβδομαδιαίος Πελάτης';
+      document.getElementById('weekly-client-select').innerHTML = appData.clients
+        .slice().sort((a, b) => a.name.localeCompare(b.name, 'el'))
+        .map(c => `<option value="${c.id}">${c.name} (${c.phone})</option>`).join('');
+      document.getElementById('weekly-service').innerHTML = appData.services
+        .map(s => `<option value="${s.id}">${s.name} (${s.price}€)</option>`).join('');
+      populateQuarterHourSelect('weekly-time', '10:00');
+
+      if (editId) {
+        const w = appData.weeklyClients.find(x => x.id === editId);
+        if (w) {
+          document.getElementById('weekly-client-select').value = w.clientId;
+          document.getElementById('weekly-day').value = String(w.dayOfWeek);
+          document.getElementById('weekly-time').value = w.time;
+          document.getElementById('weekly-duration').value = String(w.duration || 60);
+          document.getElementById('weekly-service').value = w.serviceId;
+        }
+      }
+      openModal('modal-weekly');
+    }
+
+    function saveWeeklyClient() {
+      const editId = document.getElementById('weekly-id').value;
+      const rec = {
+        id: editId || uid(),
+        clientId: document.getElementById('weekly-client-select').value,
+        dayOfWeek: Number(document.getElementById('weekly-day').value),
+        time: document.getElementById('weekly-time').value,
+        duration: Number(document.getElementById('weekly-duration').value),
+        serviceId: document.getElementById('weekly-service').value
+      };
+      if (editId) {
+        const idx = appData.weeklyClients.findIndex(x => x.id === editId);
+        if (idx >= 0) appData.weeklyClients[idx] = rec;
+      } else {
+        appData.weeklyClients.push(rec);
+      }
+      saveData();
+      closeModal('modal-weekly');
+      renderWeeklyList();
+      showToast('Ο εβδομαδιαίος πελάτης αποθηκεύτηκε.', 'success');
+    }
+
+    function deleteWeeklyClient(id) {
+      if (!confirm('Αφαίρεση από τους εβδομαδιαίους πελάτες;')) return;
+      appData.weeklyClients = appData.weeklyClients.filter(w => w.id !== id);
+      saveData();
+      renderWeeklyList();
+    }
+
+    // ==================== CLIENTS ====================
+    function renderClientsList() {
+      const q = (document.getElementById('client-search')?.value || '').toLowerCase();
+      const tbody = document.getElementById('clients-table-body');
+      const filtered = appData.clients
+        .filter(c => c.name.toLowerCase().includes(q) || c.phone.includes(q))
+        .sort((a, b) => a.name.localeCompare(b.name, 'el'));
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-gray-500">Δεν βρέθηκαν πελάτες.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(c => {
+        const visits = appData.appointments.filter(a => a.clientId === c.id && a.status !== 'cancelled').length;
+        return `
+          <tr class="hover:bg-white/[0.02]">
+            <td class="px-4 py-3 font-medium text-white">${c.name}</td>
+            <td class="px-4 py-3 text-gray-300">${c.phone}</td>
+            <td class="px-4 py-3 text-gold-400 font-semibold">${visits}</td>
+            <td class="px-4 py-3 text-right space-x-1.5">
+              <button type="button" onclick="openAdminBookModal('${c.id}')" class="px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-400 text-xs" title="Κλείσιμο Ραντεβού">
+                <i class="fa-solid fa-calendar-plus"></i>
+              </button>
+              <button type="button" onclick="openClientModal('${c.id}')" class="px-2.5 py-1 rounded-lg bg-dark-700 text-gray-200 text-xs" title="Επεξεργασία">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button type="button" onclick="deleteClientRecord('${c.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-xs" title="Διαγραφή">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openClientModal(editId = null) {
+      document.getElementById('edit-client-id').value = editId || '';
+      document.getElementById('modal-client-title').textContent = editId ? 'Επεξεργασία Πελάτη' : 'Καταχώρηση Πελάτη';
+      if (editId) {
+        const c = appData.clients.find(x => x.id === editId);
+        document.getElementById('edit-client-name').value = c?.name || '';
+        document.getElementById('edit-client-phone').value = c?.phone || '';
+      } else {
+        document.getElementById('edit-client-name').value = '';
+        document.getElementById('edit-client-phone').value = '';
+      }
+      openModal('modal-client');
+    }
+
+    function saveClientRecord() {
+      const id = document.getElementById('edit-client-id').value;
+      const name = document.getElementById('edit-client-name').value.trim();
+      const phone = document.getElementById('edit-client-phone').value.trim();
+      if (!name || phone.length < 10) return showToast('Συμπληρώστε όνομα και 10ψήφιο κινητό.', 'error');
+
+      if (id) {
+        const c = appData.clients.find(x => x.id === id);
+        if (c) { c.name = name; c.phone = phone; }
+      } else {
+        upsertClient(name, phone);
+      }
+      saveData();
+      closeModal('modal-client');
+      renderClientsList();
+      showToast('Ο πελάτης αποθηκεύτηκε.', 'success');
+    }
+
+    function deleteClientRecord(id) {
+      if (!confirm('Διαγραφή πελάτη από το πελατολόγιο;')) return;
+      appData.clients = appData.clients.filter(c => c.id !== id);
+      saveData();
+      renderClientsList();
+    }
+
+    // ==================== FINANCES ====================
+    function setFinType(type) {
+      currentFinType = type;
+      document.getElementById('fin-type-income').className = type === 'income' ? 'py-2 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'py-2 rounded-lg text-xs font-bold bg-dark-700 text-gray-400 border border-white/10';
+      document.getElementById('fin-type-expense').className = type === 'expense' ? 'py-2 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40' : 'py-2 rounded-lg text-xs font-bold bg-dark-700 text-gray-400 border border-white/10';
+    }
+
+    function addTransaction() {
+      const desc = document.getElementById('fin-desc').value.trim();
+      const amount = Number(document.getElementById('fin-amount').value);
+      const date = document.getElementById('fin-date').value || todayISO();
+      if (!desc || !amount || amount <= 0) return showToast('Συμπληρώστε περιγραφή και ποσό.', 'error');
+
+      appData.transactions.unshift({ id: uid(), type: currentFinType, desc, amount, date });
+      saveData();
+      document.getElementById('fin-desc').value = '';
+      document.getElementById('fin-amount').value = '';
+      renderFinances();
+      showToast('Η κίνηση καταχωρήθηκε.', 'success');
+    }
+
+    function deleteTransaction(id) {
+      appData.transactions = appData.transactions.filter(t => t.id !== id);
+      saveData();
+      renderFinances();
+    }
+
+    function renderFinances() {
+      const dateInp = document.getElementById('fin-date');
+      if (!dateInp.value) dateInp.value = todayISO();
+
+      const tbody = document.getElementById('transactions-tbody');
+      if (!appData.transactions.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-gray-500">Καμία οικονομική κίνηση.</td></tr>`;
+      } else {
+        tbody.innerHTML = appData.transactions.slice(0, 50).map(t => `
+          <tr class="hover:bg-white/[0.02]">
+            <td class="px-4 py-3 text-gray-400">${formatDateGR(t.date)}</td>
+            <td class="px-4 py-3 text-white">${t.desc}</td>
+            <td class="px-4 py-3">
+              <span class="px-2 py-0.5 rounded-full text-xs ${t.type === 'income' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                ${t.type === 'income' ? 'Έσοδο' : 'Έξοδο'}
+              </span>
+            </td>
+            <td class="px-4 py-3 text-right font-semibold ${t.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">
+              ${t.type === 'income' ? '+' : '-'}${Number(t.amount).toFixed(2)}€
+            </td>
+            <td class="px-4 py-3 text-right">
+              <button type="button" onclick="deleteTransaction('${t.id}')" class="text-gray-500 hover:text-rose-400"><i class="fa-solid fa-trash text-xs"></i></button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const months = [];
+      const now = new Date();
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);
+      }
+      const incData = months.map(m => appData.transactions.filter(t => t.type === 'income' && t.date.startsWith(m)).reduce((s, t) => s + Number(t.amount), 0));
+      const expData = months.map(m => appData.transactions.filter(t => t.type === 'expense' && t.date.startsWith(m)).reduce((s, t) => s + Number(t.amount), 0));
+
+      const ctx = document.getElementById('finance-chart').getContext('2d');
+      if (financeChartInstance) financeChartInstance.destroy();
+      financeChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: months.map(m => m.split('-').reverse().join('/')),
+          datasets: [
+            { label: 'Έσοδα (€)', data: incData, backgroundColor: '#10b981', borderRadius: 6 },
+            { label: 'Έξοδα (€)', data: expData, backgroundColor: '#f43f5e', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#d1d5db' } } },
+          scales: {
+            x: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+            y: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+          }
+        }
+      });
+    }
+
+    // ==================== SETTINGS ====================
+    function renderSettings() {
+      const sList = document.getElementById('settings-services-list');
+      sList.innerHTML = appData.services.map((s, i) => `
+        <div class="flex gap-2 items-center service-row" data-id="${s.id}">
+          <input type="text" value="${s.name}" class="svc-name flex-1 bg-dark-900 border border-white/15 rounded-lg px-3 py-2 text-sm text-white" />
+          <input type="number" step="0.5" value="${s.price}" class="svc-price w-24 bg-dark-900 border border-white/15 rounded-lg px-3 py-2 text-sm text-gold-400 font-bold text-right" />
+          <span class="text-xs text-gray-400">€</span>
+          <button type="button" onclick="removeServiceRow(${i})" class="p-2 text-rose-400 hover:bg-rose-500/15 rounded-lg"><i class="fa-solid fa-trash text-xs"></i></button>
+        </div>
+      `).join('');
+
+      document.getElementById('setting-sunday-open').checked = !!appData.hours[0].open;
+      document.getElementById('setting-pin').value = appData.pin;
+
+      const extraEl = document.getElementById('extra-sundays-list');
+      extraEl.innerHTML = appData.extraOpenSundays.length
+        ? appData.extraOpenSundays.map(d => `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-400 text-xs">
+              ${formatDateGR(d)}
+              <button type="button" onclick="removeExtraSunday('${d}')" class="hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </span>`).join('')
+        : `<span class="text-xs text-gray-500">Καμία έκτακτη Κυριακή.</span>`;
+
+      const hList = document.getElementById('settings-hours-list');
+      const order = [1, 2, 3, 4, 5, 6, 0];
+      hList.innerHTML = order.map(dow => {
+        const cfg = appData.hours[dow];
+        const val = cfg.shifts.map(s => `${s.start}-${s.end}`).join(', ');
+        return `
+          <div class="flex items-center gap-2 text-xs">
+            <input type="checkbox" id="hr-open-${dow}" ${cfg.open ? 'checked' : ''} class="accent-gold-500" />
+            <span class="w-20 text-gray-300 font-medium">${DAY_NAMES[dow]}</span>
+            <input type="text" id="hr-val-${dow}" value="${val}" class="flex-1 bg-dark-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-white" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addNewServiceRow() {
+      appData.services.push({ id: uid(), name: 'Νέα Υπηρεσία', price: 10 });
+      renderSettings();
+    }
+
+    function removeServiceRow(idx) {
+      if (appData.services.length <= 1) return showToast('Πρέπει να υπάρχει τουλάχιστον 1 υπηρεσία.', 'error');
+      appData.services.splice(idx, 1);
+      renderSettings();
+    }
+
+    function saveServicesSettings() {
+      const rows = document.querySelectorAll('.service-row');
+      const updated = [];
+      rows.forEach(r => {
+        const name = r.querySelector('.svc-name').value.trim();
+        const price = Number(r.querySelector('.svc-price').value);
+        if (name && price >= 0) updated.push({ id: r.dataset.id, name, price });
+      });
+      if (!updated.length) return;
+      appData.services = updated;
+      saveData();
+      showToast('Οι υπηρεσίες και οι τιμές αποθηκεύτηκαν!', 'success');
+    }
+
+    function toggleAllSundays() {
+      appData.hours[0].open = document.getElementById('setting-sunday-open').checked;
+      saveData();
+      renderSettings();
+      showToast(appData.hours[0].open ? 'Οι Κυριακές άνοιξαν.' : 'Οι Κυριακές έκλεισαν.', 'info');
+    }
+
+    function addExtraSunday() {
+      const d = document.getElementById('extra-sunday-date').value;
+      if (!d) return;
+      if (new Date(d + 'T12:00:00').getDay() !== 0) return showToast('Η ημερομηνία που επιλέξατε δεν είναι Κυριακή.', 'error');
+      if (!appData.extraOpenSundays.includes(d)) {
+        appData.extraOpenSundays.push(d);
+        appData.extraOpenSundays.sort();
+        saveData();
+        renderSettings();
+        showToast(`Η Κυριακή ${formatDateGR(d)} άνοιξε!`, 'success');
+      }
+    }
+
+    function removeExtraSunday(d) {
+      appData.extraOpenSundays = appData.extraOpenSundays.filter(x => x !== d);
+      saveData();
+      renderSettings();
+    }
+
+    function saveHoursSettings() {
+      for (let dow = 0; dow <= 6; dow++) {
+        const open = document.getElementById(`hr-open-${dow}`).checked;
+        const raw = document.getElementById(`hr-val-${dow}`).value.trim();
+        const shifts = raw.split(',').map(part => {
+          const [start, end] = part.trim().split('-').map(x => x.trim());
+          return (start && end && /^\d{2}:\d{2}$/.test(start) && /^\d{2}:\d{2}$/.test(end)) ? { start, end } : null;
+        }).filter(Boolean);
+        appData.hours[dow] = { open, shifts: shifts.length ? shifts : [{ start: '09:30', end: '21:00' }] };
+      }
+      saveData();
+      renderSettings();
+      showToast('Το ωράριο αποθηκεύτηκε!', 'success');
+    }
+
+    function savePin() {
+      const p = document.getElementById('setting-pin').value.trim();
+      if (p.length < 4) return showToast('Ο κωδικός πρέπει να έχει τουλάχιστον 4 χαρακτήρες.', 'error');
+      appData.pin = p;
+      saveData();
+      showToast('Ο κωδικός ενημερώθηκε!', 'success');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `tonys-barber-backup-${todayISO()}.json`;
+      a.click();
+    }
+
+    function resetAllData() {
+      if (!confirm('Είστε σίγουροι ότι θέλετε να διαγράψετε ΟΛΑ τα δεδομένα;')) return;
+      appData = cloneDefaults();
+      saveData();
+      switchAdminTab('calendar');
+      showToast('Έγινε επαναφορά όλων των δεδομένων.', 'info');
+    }
+
+    function loadDemoData() {
+      const today = todayISO();
+      const c1 = upsertClient('ΓΙΩΡΓΟΣ ΠΑΠΑΔΟΠΟΥΛΟΣ', '6944112233');
+      const c2 = upsertClient('ΝΙΚΟΣ ΚΩΝΣΤΑΝΤΙΝΟΥ', '6977556677');
+      const c3 = upsertClient('ΚΩΣΤΑΣ ΔΗΜΗΤΡΙΟΥ', '6988990011');
+
+      appData.appointments.push(
+        { id: uid(), clientId: c1.id, clientName: c1.name, clientPhone: c1.phone, date: today, time: '10:00', duration: 60, serviceId: 's1', serviceName: 'Κούρεμα', price: 10, notes: '', status: 'completed', source: 'online' },
+        { id: uid(), clientId: c2.id, clientName: c2.name, clientPhone: c2.phone, date: today, time: '11:30', duration: 45, serviceId: 's2', serviceName: 'Κούρεμα & Μούσι', price: 13, notes: 'ΣΒΗΣΙΜΟ', status: 'confirmed', source: 'admin' }
+      );
+      appData.weeklyClients.push({
+        id: uid(), clientId: c3.id, dayOfWeek: 5, time: '18:00', duration: 30, serviceId: 's2'
+      });
+      appData.transactions.unshift(
+        { id: uid(), type: 'income', desc: 'Κούρεμα - ΓΙΩΡΓΟΣ ΠΑΠΑΔΟΠΟΥΛΟΣ', amount: 10, date: today },
+        { id: uid(), type: 'expense', desc: 'Προϊόντα Styling & Λεπίδες', amount: 45, date: today }
+      );
+      saveData();
+      renderAdminCalendar();
+      renderDashboard();
+      showToast('Φορτώθηκαν δοκιμαστικά δεδομένα!', 'success');
+    }
+
+    // ==================== INIT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      updateNotifBadge();
+      renderClientView();
+    });
+  </script>
+</body>
+</html>
